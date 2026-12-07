@@ -169,7 +169,9 @@ layoutTop();window.addEventListener('resize',layoutTop);
   var root=document.body.dataset.root||'./';
   var off=document.getElementById('offlineNote'),retry=document.getElementById('offlineRetry');
   function say(t){if(off){off.textContent=t;off.hidden=false;}}
-  if(location.protocol==='file:'){say('La lecture hors réseau ne fonctionne qu’à partir de l’adresse en ligne du site (pas depuis le dossier ZIP).');}
+  var isApp=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  if(isApp){document.documentElement.classList.add('in-app');say('✓ Application : le livre entier est intégré et lisible hors réseau.');var ab=document.getElementById('apkBtn');if(ab)ab.hidden=true;return;}
+  else if(location.protocol==='file:'){say('La lecture hors réseau ne fonctionne qu’à partir de l’adresse en ligne du site (pas depuis le dossier ZIP).');}
   else if(!('serviceWorker' in navigator)||!window.caches){say('Ce navigateur ne permet pas la lecture hors réseau.');}
   else{
     navigator.serviceWorker.register(root+'sw.js').catch(function(e){say('Mise hors réseau impossible : le fichier sw.js est introuvable en ligne.');});

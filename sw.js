@@ -1,6 +1,6 @@
 /* Service worker — Hisn al-Muslim : mise en cache du livre pour la lecture hors réseau.
    Chaque fichier est téléchargé séparément : un fichier manquant n'empêche plus les autres. */
-const CACHE = 'hisn-f446a3b217';
+const CACHE = 'hisn-d6cf9798b8';
 const FILES = [
  "./",
  "./index.html",

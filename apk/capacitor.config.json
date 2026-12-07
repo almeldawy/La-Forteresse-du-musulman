@@ -1,0 +1,9 @@
+{
+  "appId": "fr.almeldawy.hisnalmuslim",
+  "appName": "Hisn al-Muslim",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#f7f2e8"
+  }
+}
